@@ -252,7 +252,69 @@ h2.tit em{font-style:normal;color:var(--ye)}
 .obra .btn{padding:10px 16px;font-size:13px}
 .vendida{position:absolute;top:28%;left:50%;transform:translate(-50%,-50%) rotate(-12deg);font:42px var(--hand);color:#ff3b3b;border:4px solid #ff3b3b;padding:4px 18px;border-radius:8px;background:rgba(0,0,0,.35);letter-spacing:.04em}
 
-/* ===== DROP ===== */
+/* ===== LOJA ===== */
+.lj-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:34px 0 18px}
+.lj-f{display:flex;gap:8px;flex-wrap:wrap}
+.lj-f button{font:600 13px var(--mono);letter-spacing:.06em;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:#111;color:var(--ink);cursor:pointer}
+.lj-f button.on{background:var(--ye);color:#000;border-color:var(--ye)}
+.lj-f button i{font-style:normal;opacity:.55;margin-left:6px}
+.lj-busca{flex:0 1 280px;padding:11px 16px;border-radius:999px;border:1px solid var(--line);background:#111;color:var(--ink);font:14px var(--ui);outline:none}
+.lj-busca:focus{border-color:var(--li)}
+.lj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+@media(max-width:720px){.lj-grid{grid-template-columns:repeat(2,1fr);gap:10px}.lj-busca{flex:1 1 100%}}
+.lj-c{position:relative;border-radius:16px;overflow:hidden;background:#111;border:1px solid var(--line);cursor:pointer;text-align:left;padding:0;color:inherit;font:inherit;transition:transform .2s,border-color .2s}
+.lj-c:hover{transform:translateY(-4px);border-color:var(--ye)}
+.lj-c .ph{position:relative;aspect-ratio:1/1;background:#1a1a1d}
+.lj-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.lj-c img.b{opacity:0}
+@media(hover:hover){.lj-c:hover img.b{opacity:1}}
+.lj-c .tg{position:absolute;top:10px;left:10px;font:700 10px var(--mono);letter-spacing:.14em;padding:5px 8px;border-radius:6px;background:rgba(0,0,0,.75);color:var(--mut)}
+.lj-c .tg.ok{background:var(--li);color:#000}
+.lj-c .tx{padding:12px 13px 14px}
+.lj-c b{display:block;font:20px/1.05 var(--hand);font-weight:400}
+.lj-c small{display:block;font:11px var(--mono);color:var(--mut);margin-top:6px}
+.lj-mais{display:block;margin:26px auto 0;cursor:pointer;color:var(--ink);font:700 15px var(--ui)}
+.lj-int{font:13px var(--mono);color:var(--mut);max-width:720px;line-height:1.6}
+.lj-int b{color:var(--ye);font-weight:500}
+.lj-m{position:fixed;inset:0;z-index:130;background:rgba(5,5,6,.92);display:none;align-items:center;justify-content:center;padding:18px}
+.lj-m.on{display:flex}
+.lj-box{position:relative;width:min(1000px,100%);max-height:92vh;overflow:auto;background:#0f0f11;border:1px solid var(--line);border-radius:22px;display:grid;grid-template-columns:1.1fr 1fr}
+@media(max-width:820px){.lj-box{grid-template-columns:1fr}}
+.lj-g{position:relative;background:#000}
+.lj-g>img{width:100%;aspect-ratio:1/1;object-fit:contain;display:block}
+.lj-th{display:flex;gap:8px;padding:10px;background:#0a0a0b}
+.lj-th img{width:58px;height:58px;object-fit:cover;border-radius:8px;opacity:.5;cursor:pointer;border:2px solid transparent}
+.lj-th img.on{opacity:1;border-color:var(--ye)}
+.lj-d{padding:28px 26px;display:flex;flex-direction:column;gap:12px}
+.lj-d h3{font:40px/1 var(--hand);font-weight:400;color:var(--ye)}
+.lj-d .k{font:12px var(--mono);letter-spacing:.14em;color:var(--li);text-transform:uppercase}
+.lj-d ul{list-style:none;font:13px var(--mono);color:var(--mut);display:grid;gap:6px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0}
+.lj-d ul li:before{content:"▸ ";color:var(--or)}
+.lj-d .st{font:600 14px var(--ui);color:var(--ink)}
+.lj-d .btn{justify-content:center}
+.lj-x{position:absolute;top:14px;right:16px;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#000;color:#fff;font-size:20px;cursor:pointer}
+.lj-nav{position:absolute;top:calc(50% - 40px);transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:22px;cursor:pointer}
+.lj-nav.p{left:10px}.lj-nav.n{right:10px}
+.sac-b{position:fixed;right:18px;bottom:18px;z-index:110;display:none;align-items:center;gap:8px;padding:13px 18px;border-radius:999px;border:0;background:var(--ye);color:#000;font:700 14px var(--ui);cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.sac-b.on{display:flex}
+.sac-b i{font-style:normal;background:#000;color:var(--ye);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px}
+.sac{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);z-index:140;background:#0f0f11;border-left:1px solid var(--line);transform:translateX(105%);transition:transform .35s;display:flex;flex-direction:column}
+.sac.on{transform:none}
+.sac h3{font:32px var(--hand);font-weight:400;padding:22px 70px 6px 22px;color:var(--ye)}
+.sac .ls{flex:1;overflow:auto;padding:8px 22px;display:grid;gap:10px;align-content:start}
+.sac .it{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px}
+.sac .it img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+.sac .it b{display:block;font:17px var(--hand);font-weight:400}
+.sac .it small{font:11px var(--mono);color:var(--mut)}
+.sac .it button{margin-left:auto;background:none;border:0;color:var(--mut);font-size:18px;cursor:pointer}
+.sac .fm{padding:16px 22px 22px;border-top:1px solid var(--line);display:grid;gap:8px}
+.sac label{font:11px var(--mono);letter-spacing:.12em;color:var(--mut);text-transform:uppercase}
+.sac select,.sac textarea,.sac input{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:#151518;color:var(--ink);font:16px var(--ui);outline:none}
+.sac textarea{min-height:64px;resize:vertical}
+.sac .btn{justify-content:center;margin-top:6px}
+.sac .vz{font:13px var(--mono);color:var(--mut);padding:20px 0}
+
+/* ===== DROP (css) ===== */
 .drop{border-radius:26px;overflow:hidden;position:relative;padding:clamp(34px,6vw,70px);background:var(--or);color:#0b0b0d}
 .drop:before{content:"";position:absolute;inset:0;background:url(img/tile-hugor.jpg) 0 0/220px auto;filter:hue-rotate(170deg) saturate(2) brightness(.95);opacity:.35;mix-blend-mode:multiply}
 .drop>*{position:relative}
@@ -293,7 +355,7 @@ footer{padding:80px 0 110px;border-top:1px solid var(--line);margin-top:40px}
   <a href="#parede">HUGOR</a>
   <a href="#quem" class="hide-m" data-pt="Quem" data-en="Who">Quem</a>
   <a href="#acervo" data-pt="Acervo" data-en="Works">Acervo</a>
-  <a href="#obras" class="hide-m" data-pt="Obras" data-en="Shop">Obras</a>
+  <a href="#loja" data-pt="Loja" data-en="Shop">Loja</a>
   <a href="#monte" class="cta" data-pt="Encomendar" data-en="Order">Encomendar</a>
   <button class="lg" id="lang" aria-label="Mudar idioma">EN</button>
 </nav>
@@ -486,6 +548,37 @@ footer{padding:80px 0 110px;border-top:1px solid var(--line);margin-top:40px}
   </div>
 </section>
 
+<!-- ===== LOJA ===== -->
+<section class="sec" id="loja" style="padding-top:30px">
+  <div class="wrap">
+    <div class="kicker sobe" data-pt="Loja // acervo vendido · 87 peças" data-en="Shop // sold archive · 87 pieces">Loja // acervo vendido · 87 peças</div>
+    <h2 class="tit sobe" data-pt="Escolhe. Ele <em>pinta</em> a tua." data-en="Pick one. He <em>paints</em> yours.">Escolhe. Ele <em>pinta</em> a tua.</h2>
+    <p class="lj-int sobe" data-pt="Todas as peças abaixo já foram feitas e entregues: cada uma existe <b>uma vez só</b>. Gostou de uma? Põe na sacola e o HUGOR faz uma versão nova pra ti, na tua peça ou numa que ele arranja. O orçamento vem pelo Direct." data-en="Every piece below was already made and delivered: each one exists <b>only once</b>. Like one? Add it to the bag and HUGOR paints a new version for you, on your item or one he sources. The quote comes by DM.">Todas as peças abaixo já foram feitas e entregues: cada uma existe <b>uma vez só</b>. Gostou de uma? Põe na sacola e o HUGOR faz uma versão nova pra ti, na tua peça ou numa que ele arranja. O orçamento vem pelo Direct.</p>
+    <div class="lj-top"><div class="lj-f" id="ljF"></div><input class="lj-busca" id="ljB" type="search" placeholder="Buscar: nike, jaqueta, splash…" aria-label="Buscar na loja"></div>
+    <div class="lj-grid" id="ljG"></div>
+    <button class="btn btn-o lj-mais" id="ljMais"></button>
+  </div>
+</section>
+<div class="lj-m" id="ljM" role="dialog" aria-modal="true" aria-label="Produto"><div class="lj-box"><button class="lj-x" id="ljX" aria-label="Fechar">✕</button>
+  <div class="lj-g"><img id="ljI" alt=""><button class="lj-nav p" id="ljP" aria-label="Foto anterior">‹</button><button class="lj-nav n" id="ljN" aria-label="Próxima foto">›</button><div class="lj-th" id="ljTh"></div></div>
+  <div class="lj-d"><div class="k" id="ljK"></div><h3 id="ljT"></h3><div class="st" id="ljS"></div><ul id="ljU"></ul><a class="btn btn-y" href="#" id="ljAdd"></a><a class="btn btn-o" href="#monte" id="ljLab" data-pt="Ou cria do zero no laboratório →" data-en="Or create from scratch in the lab →">Ou cria do zero no laboratório →</a></div>
+</div></div>
+<button class="sac-b" id="sacB" aria-label="Abrir sacola"><span data-pt="Sacola" data-en="Bag">Sacola</span><i id="sacN">0</i></button>
+<aside class="sac" id="sac" aria-label="Sacola de encomenda"><button class="lj-x" id="sacX" aria-label="Fechar">✕</button>
+  <h3 data-pt="Sacola de encomenda" data-en="Order bag">Sacola de encomenda</h3>
+  <div class="ls" id="sacL"></div>
+  <div class="fm">
+    <label for="sacBase" data-pt="A peça" data-en="The item">A peça</label>
+    <select id="sacBase"></select>
+    <label for="sacTam" data-pt="Tamanho / número" data-en="Size">Tamanho / número</label>
+    <input id="sacTam" placeholder="M · 42 · —">
+    <label for="sacObs" data-pt="Ideia, cores, nome…" data-en="Idea, colors, name…">Ideia, cores, nome…</label>
+    <textarea id="sacObs"></textarea>
+    <a class="btn btn-y" href="#" id="sacEnv"></a>
+    <small style="font:11px var(--mono);color:var(--mut)" data-pt="A mensagem é copiada: é só colar no Direct do @hugor.1." data-en="The message is copied: just paste it in @hugor.1's DMs.">A mensagem é copiada: é só colar no Direct do @hugor.1.</small>
+  </div>
+</aside>
+
 <!-- ===== DROP ===== -->
 <section class="sec" id="drop" style="padding-top:40px">
   <div class="wrap">
@@ -555,13 +648,56 @@ const W=[
  ['throwie1','EU!','rua','Bomb em laranja com olhinhos de smile.','Orange bomb with smile eyes.'],
  ['coragem','CORagem','roupa','Sobretudo com pinceladas coloridas. Para @francescaflowers_brasil.','Overcoat with colorful brushstrokes. For @francescaflowers_brasil.']
 ];
+const LOJA=[["Classic Splash","Adidas Classic Splash","tenis","2021",["classic-splash-0"]],["Prancha + Onda","Maquete Prancha + Onda","arte","2021",["prancha-onda-0","prancha-onda-1"]],["Flowering","Jaqueta Flowering","roupas","2021",["flowering-0","flowering-1","flowering-2"]],["Max Splash","Nike Air Max Splash","tenis","2021",["max-splash-0","max-splash-1","max-splash-2"]],["Arts Dont Get Fed","Jaqueta Arts Dont Get Fed","roupas","2020",["arts-dont-get-fed-0"]],["Life Goes On","Jaqueta Life Goes On","roupas","2022",["life-goes-on-0","life-goes-on-1","life-goes-on-2"]],["Balance Board","Prancha Balance Board","objetos","2021",["balance-board-0","balance-board-1","balance-board-2"]],["Spark That Shit","Capa BIC Spark That Shit","acessorios","2020",["spark-that-shit-0","spark-that-shit-1"]],["Nike Piranha","Tênis Nike Piranha","tenis","2023",["nike-piranha-0","nike-piranha-1","nike-piranha-2"]],["Imagine The Inmensity","Carteira Imagine The Inmensity","acessorios","2020",["imagine-the-inmensity-0"]],["Sorry","Nike Sorry","tenis","2021",["sorry-2-0","sorry-2-1","sorry-2-2"]],["La Estrella","Prato Cerâmica La Estrella","objetos","2020",["la-estrella-0"]],["Kombi","Vitrola Kombi","som","2020",["kombi-0","kombi-1"]],["Please Wash Your Hands","Jaqueta Please Wash Your Hands","roupas","2021",["please-wash-your-hands-0","please-wash-your-hands-1","please-wash-your-hands-2"]],["Hot Wheels","Adidas Hot Wheels","tenis","2021",["hot-wheels-0","hot-wheels-1","hot-wheels-2"]],["Out of Control","Jaqueta Out of Control","roupas","2022",["out-of-control-0","out-of-control-1","out-of-control-2"]],["Tal Filha Tal Mãe","Jaqueta Tal Filha Tal Mãe","roupas","2023",["tal-filha-tal-me-0","tal-filha-tal-me-1","tal-filha-tal-me-2","tal-filha-tal-me-3","tal-filha-tal-me-4"]],["Ervlilalul","Guitarra Ervlilalul","som","2020",["ervlilalul-0","ervlilalul-1"]],["Cartoon","Tênis Supra Cartoon","tenis","2020",["cartoon-0","cartoon-1"]],["Letra R","Escova Tangle Teezer R","acessorios","2020",["letra-r-0","letra-r-1"]],["Hugor","Zippo Hugor","acessorios","2020",["hugor-0","hugor-1"]],["Climb It","Jaqueta Climb It","roupas","2021",["climb-it-0"]],["Airlines","Nike Airlines","tenis","2022",["airlines-0","airlines-1","airlines-2"]],["Liberdade de Expressão","Guitarra Liberdade de Expressão","som","2021",["liberdade-de-expresso-0","liberdade-de-expresso-1"]],["Me Against the World","Calça Me Against the World","roupas","2020",["me-against-the-world-0","me-against-the-world-1","me-against-the-world-2"]],["Sunshine and Champagne","Jaqueta Sunshine and Champagne","roupas","2021",["sunshine-and-champagne-0","sunshine-and-champagne-1","sunshine-and-champagne-2"]],["Please Wash Your Hands","Saia Please Wash Your Hands","roupas","2020",["please-wash-your-hands-1-0"]],["HD Training","Kettlebell HD Training","objetos","2021",["hd-training-0","hd-training-1"]],["I'm Always Hungry","Geladeira I'm Always Hungry","objetos","2021",["i-m-always-hungry-0","i-m-always-hungry-1","i-m-always-hungry-2"]],["Leopard","Adidas Leopard","tenis","2021",["leopard-0","leopard-1"]],["Livrai-nos de Todo Mal","Carranca Livrai-nos de Todo Mal","objetos","2021",["livrai-nos-de-todo-mal-0","livrai-nos-de-todo-mal-1"]],["Eu Big Up","Guitarra Eu Big Up","som","2020",["eu-big-up-0"]],["Love is a Choice","Jaqueta Love is a Choice","roupas","2020",["love-is-a-choice-0"]],["Step Into Freedom Step Into Joy","Sandália Step Into Freedom","tenis","2020",["step-into-freedom-step-into-joy-0"]],["Super Star Cartoon","Adidas Super Star Cartoon","tenis","2021",["super-star-cartoon-0","super-star-cartoon-1","super-star-cartoon-2"]],["Lipe","Jaqueta Lipe","roupas","2020",["lipe-0"]],["Sorry","Jaqueta Sorry","roupas","2021",["sorry-1-0","sorry-1-1","sorry-1-2"]],["Nike GG","Nike Gucci Gang","tenis","2022",["nike-gg-0","nike-gg-1","nike-gg-2"]],["Harry Potter","Vans Harry Potter","tenis","2020",["harry-potter-0","harry-potter-1","harry-potter-2"]],["Saci D'Pogobol","Jaqueta Saci D'Pogobol","roupas","2020",["saci-d-pogobol-0"]],["Xeque Mate","Calça Xeque Mate","roupas","",["xeque-mate-0","xeque-mate-1","xeque-mate-2"]],["Terra","Jaqueta Terra","roupas","2020",["terra-0","terra-1"]],["Love Yourself First","Jaqueta Love Yourself First","roupas","2020",["love-yourself-first-0","love-yourself-first-1"]],["Hamburguinho","Kettlebell Hamburguinho","objetos","2021",["hamburguinho-0","hamburguinho-1"]],["Game Over","Tênis Game Over","tenis","2020",["game-over-0"]],["Smiling Cat","Jaqueta Smiling Cat","roupas","2023",["smiling-cat-0","smiling-cat-1","smiling-cat-2"]],["Fuck The Queen","Vitrola Fuck The Queen","som","2021",["fuck-the-queen-0","fuck-the-queen-1"]],["Future is Female","H&M Future is Female","roupas","2020",["future-is-female-0"]],["Love / Freedom","Bolsa Love / Freedom","acessorios","2020",["love-freedom-0","love-freedom-1"]],["Poker Face","Porta Joias Poker Face","acessorios","2020",["poker-face-0"]],["Melancia","Nike Melancia","tenis","2020",["melancia-0","melancia-1"]],["Back to the Future","Nike AF - BTTF","tenis","2021",["back-to-the-future-0","back-to-the-future-1"]],["Sempre tem Um Olhando","Panelas Sempre tem Um Olhando","objetos","2021",["sempre-tem-um-olhando-0","sempre-tem-um-olhando-1","sempre-tem-um-olhando-2"]],["Meu Ovo","Chapéu Panama Meu Ovo","acessorios","2021",["meu-ovo-0","meu-ovo-1"]],["Dream Catcher","Adidas Dream Catcher","tenis","2021",["dream-catcher-0","dream-catcher-1","dream-catcher-2"]],["Capturing Feelings","Jaqueta Capturing Feelings","roupas","2023",["capturing-feelings-0","capturing-feelings-1","capturing-feelings-2","capturing-feelings-3"]],["Violão Gun Smile","Violão Gun Smile","som","2023",["violo-gun-smile-0","violo-gun-smile-1","violo-gun-smile-2"]],["Restauração","Nike Branco e Verde Restaurado","tenis","2022",["restaurao-0","restaurao-1","restaurao-2"]],["Splash Reverse","Adidas Splash Reverse","tenis","2020",["splash-reverse-0","splash-reverse-1"]],["Four Eyes and a Heartbeat","Jaqueta Four Eyes and a Heartbeat","roupas","2020",["four-eyes-and-a-heartbeat-0"]],["Melted","Allstar Melted","tenis","2021",["melted-0","melted-1"]],["Sorry","Jaqueta Sorry","roupas","2020",["sorry-0"]],["Goldengoose","Adidas Goldengoose","tenis","2021",["goldengoose-0","goldengoose-1"]],["Tal Mãe Tal Filha","Jaqueta Tal Mãe Tal Filha","roupas","2023",["tal-me-tal-filha-0","tal-me-tal-filha-1","tal-me-tal-filha-2"]],["Espelho Splash","Espelho Splash","objetos","2023",["espelho-splash-0","espelho-splash-1"]],["Keep Smiling","Vans Keep Smiling","tenis","2022",["keep-smiling-0","keep-smiling-1","keep-smiling-2"]],["Melted","All Star Melted","tenis","2021",["melted-1-0","melted-1-1"]],["Sinceridade é mais que Louis Vui","Bolsa Sinceridade é mais que Louis Vui","acessorios","2023",["sinceridade--mais-que-louis-vui-0","sinceridade--mais-que-louis-vui-1"]],["Jaqueta Wildlife","Jaqueta Wildlife","roupas","2020",["jaquete-wildlife-0","jaquete-wildlife-1"]],["Letra S","Moleskine S","acessorios","2020",["letra-s-0","letra-s-1"]],["Jurassic Park","Mochila Jurassic Park","acessorios","2021",["jurassic-park-0"]],["Portugal","Adidas Advantage Portugal","tenis","2022",["portugal-0","portugal-1"]],["Always Watch my Back","Jaqueta Always Watch my Back","roupas","2021",["always-watch-my-back-0","always-watch-my-back-1","always-watch-my-back-2"]],["Splash","Nike Janoski Splash","tenis","2020",["splash-1-0","splash-1-1"]],["Survival","Lata Spray Survival","arte","2021",["survival-0","survival-1"]],["The Message","Jaqueta The Message","roupas","2020",["the-message-0"]],["Dakila","Sandália Dakila","tenis","2020",["dakila-0"]],["Letra H","Moleskine H","acessorios","2020",["letra-h-0","letra-h-1"]],["Protect Your Energy","Jaqueta Protect Your Energy","roupas","2023",["protect-your-energy-0","protect-your-energy-1","protect-your-energy-2"]],["Splash","Nike Splash","tenis","2021",["splash-0","splash-1"]],["Feito com Amor","Calça Feito com Amor","roupas","2020",["feito-com-amor-0"]],["Things Will Continue to Change","Jaqueta Things Will Continue to Change","roupas","2020",["things-will-continue-to-change-0"]],["God is in the House","Jaqueta God is in the House","roupas","2021",["god-is-in-the-house-0"]],["Space Tiger","Nike AF-1 Space Tiger","tenis","2020",["space-tiger-0"]],["Enjoy The Process","Jaqueta Enjoy the Process","roupas","2022",["enjoy-the-process-0","enjoy-the-process-1","enjoy-the-process-2"]],["Survivor","Lata Spray Survivor","arte","2021",["survivor-0","survivor-1"]],["Gamma","Jaqueta Gamma","roupas","2021",["gamma-0","gamma-1","gamma-2"]]];
+/* ===== LOJA ===== */
+const LCAT={todos:['Tudo','All'],roupas:['Roupas','Clothing'],tenis:['Tênis','Sneakers'],acessorios:['Acessórios','Accessories'],objetos:['Casa & objetos','Home & objects'],som:['Guitarras & som','Guitars & sound'],arte:['Arte','Art']};
+let ljCat='todos',ljQ='',ljLim=MOB?12:20,ljLista=[],ljAt=0,ljFo=0;
+let SAC=[];try{SAC=JSON.parse(localStorage.getItem('hgSac')||'[]').filter(i=>LOJA[i])}catch(e){}
+const ljImg=(f,t)=>'img/loja/'+f+(t?'-t':'')+'.jpg';
+const semAc=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function ljFiltros(){const n=c=>c==='todos'?LOJA.length:LOJA.filter(p=>p[2]===c).length;
+  $('#ljF').innerHTML=Object.keys(LCAT).map(c=>`<button data-c="${c}" class="${c===ljCat?'on':''}">${T(...LCAT[c])}<i>${n(c)}</i></button>`).join('');
+  $$('#ljF button').forEach(b=>b.onclick=()=>{ljCat=b.dataset.c;ljLim=MOB?12:20;ljFiltros();ljRender()})}
+function ljRender(){const q=semAc(ljQ);
+  ljLista=LOJA.map((p,i)=>i).filter(i=>{const p=LOJA[i];if(ljCat!=='todos'&&p[2]!==ljCat)return false;return !q||semAc(p[0]+' '+p[1]).includes(q)});
+  $('#ljG').innerHTML=ljLista.slice(0,ljLim).map(i=>{const p=LOJA[i];const na=SAC.includes(i);
+    return `<button class="lj-c" data-i="${i}"><div class="ph"><img src="${ljImg(p[4][0],1)}" alt="${p[1]} customizado por HUGOR" loading="lazy" decoding="async">${p[4][1]?`<img class="b" src="${ljImg(p[4][1],1)}" alt="" loading="lazy" decoding="async">`:''}<span class="tg ${na?'ok':''}">${na?T('NA SACOLA','IN BAG'):T('VENDIDA','SOLD')}</span></div><div class="tx"><b>${p[0]}</b><small>${p[1]}${p[3]?' · '+p[3]:''}</small></div></button>`}).join('')||`<p class="lj-int">${T('Nada encontrado. Que tal criar a tua no laboratório?','Nothing found. Why not create yours in the lab?')}</p>`;
+  $$('#ljG .lj-c').forEach(b=>b.onclick=()=>ljAbre(+b.dataset.i));
+  const r=ljLista.length-ljLim;$('#ljMais').style.display=r>0?'':'none';$('#ljMais').textContent=T(`Ver mais peças (${r} restantes)`,`Show more (${r} left)`)}
+$('#ljMais').onclick=()=>{ljLim+=MOB?12:20;ljRender()};
+let ljTo;$('#ljB').oninput=e=>{clearTimeout(ljTo);ljTo=setTimeout(()=>{ljQ=e.target.value.trim();ljLim=MOB?12:20;ljRender()},180)};
+function ljFoto(k){const p=LOJA[ljAt];ljFo=(k+p[4].length)%p[4].length;$('#ljI').src=ljImg(p[4][ljFo]);$$('#ljTh img').forEach((im,j)=>im.classList.toggle('on',j===ljFo))}
+function ljAbre(i){ljAt=i;const p=LOJA[i];$('#ljK').textContent=T(...LCAT[p[2]]);$('#ljT').textContent=p[0];$('#ljI').alt=p[1]+' — HUGOR';
+  $('#ljS').textContent=T('Vendida. Esta já tem dono, mas o HUGOR faz uma nova inspirada nela, só tua.','Sold. This one has an owner, but HUGOR paints a new one inspired by it, just for you.');
+  $('#ljU').innerHTML=[p[1],p[3]?T('Feita em ','Made in ')+p[3]:'',T('Tinta acrílica para tecido + verniz impermeabilizante','Fabric acrylic paint + waterproof varnish'),p[2]==='roupas'?T('Lavagem a seco','Dry clean only'):'',T('Pintada à mão · peça única','Hand painted · one of one')].filter(Boolean).map(x=>`<li>${x}</li>`).join('');
+  $('#ljTh').innerHTML=p[4].length>1?p[4].map(f=>`<img src="${ljImg(f,1)}" alt="">`).join(''):'';$$('#ljTh img').forEach((im,j)=>im.onclick=()=>ljFoto(j));
+  $('#ljP').style.display=$('#ljN').style.display=p[4].length>1?'':'none';ljBtn();ljFoto(0);$('#ljM').classList.add('on');document.body.style.overflow='hidden'}
+function ljBtn(){const na=SAC.includes(ljAt);$('#ljAdd').textContent=na?T('✓ Na sacola · ver sacola','✓ In bag · view bag'):T('Quero uma assim → sacola','I want one like this → bag')}
+function ljFecha(){$('#ljM').classList.remove('on');document.body.style.overflow=''}
+$('#ljX').onclick=ljFecha;$('#ljM').onclick=e=>{if(e.target.id==='ljM')ljFecha()};$('#ljP').onclick=()=>ljFoto(ljFo-1);$('#ljN').onclick=()=>ljFoto(ljFo+1);
+$('#ljLab').onclick=()=>ljFecha();
+addEventListener('keydown',e=>{if(!$('#ljM').classList.contains('on'))return;if(e.key==='Escape')ljFecha();if(e.key==='ArrowRight')ljFoto(ljFo+1);if(e.key==='ArrowLeft')ljFoto(ljFo-1)});
+$('#ljAdd').onclick=e=>{e.preventDefault();if(!SAC.includes(ljAt)){SAC.push(ljAt);sacSalva();if(navigator.vibrate)navigator.vibrate(20);ljBtn()}else{ljFecha();sacAbre()}};
+function sacSalva(){try{localStorage.setItem('hgSac',JSON.stringify(SAC))}catch(e){}sacRender();ljRender()}
+function sacRender(){$('#sacN').textContent=SAC.length;$('#sacB').classList.toggle('on',SAC.length>0);
+  $('#sacL').innerHTML=SAC.length?SAC.map(i=>{const p=LOJA[i];return `<div class="it"><img src="${ljImg(p[4][0],1)}" alt=""><div><b>${p[0]}</b><small>${p[1]}</small></div><button data-i="${i}" aria-label="Tirar">✕</button></div>`}).join(''):`<p class="vz">${T('Sacola vazia. Escolhe uma peça na loja.','Empty bag. Pick something in the shop.')}</p>`;
+  $$('#sacL button').forEach(b=>b.onclick=()=>{SAC=SAC.filter(x=>x!==+b.dataset.i);sacSalva()});
+  const v=$('#sacBase').value;$('#sacBase').innerHTML=`<option value="m">${T('Mando a minha peça','I send my own item')}</option><option value="h">${T('O HUGOR arranja a peça','HUGOR sources the item')}</option><option value="?">${T('Ainda não sei','Not sure yet')}</option>`;if(v)$('#sacBase').value=v;
+  $('#sacEnv').textContent=T('Pedir orçamento no Direct →','Ask for a quote by DM →')}
+function sacAbre(){$('#sac').classList.add('on')}
+$('#sacB').onclick=sacAbre;$('#sacX').onclick=()=>$('#sac').classList.remove('on');
+$('#sacEnv').onclick=async e=>{e.preventDefault();if(!SAC.length){$('#sac').classList.remove('on');location.hash='loja';return}
+  const b=$('#sacBase').selectedOptions[0].textContent;
+  const msg=T('Oi HUGOR! Vi a loja no teu site e quero encomendar:\n','Hi HUGOR! I saw the shop on your site and I would like to order:\n')+SAC.map(i=>`• ${LOJA[i][0]} (${LOJA[i][1]})`).join('\n')+`\n\n${T('Peça','Item')}: ${b}\n${T('Tamanho','Size')}: ${$('#sacTam').value||'—'}\n${T('Ideia','Idea')}: ${$('#sacObs').value||'—'}\n\n${T('Pode me passar um orçamento?','Could you send me a quote?')}`;
+  await copia(msg);$('#sacEnv').textContent=T('✓ Copiado! Abrindo o Direct…','✓ Copied! Opening DMs…');setTimeout(()=>{window.open('https://ig.me/m/hugor.1','_blank');sacRender()},800)};
+ljFiltros();ljRender();sacRender();
 
 /* ===== IDIOMA ===== */
 function aplicaLang(){
   document.documentElement.lang=LANG==='pt'?'pt-BR':'en';
   $$('[data-pt]').forEach(e=>{e.innerHTML=e.dataset[LANG]});
   $('#lang').textContent=LANG==='pt'?'EN':'PT';
-  montaFiltros();desenhaLab();resumo();
+  montaFiltros();desenhaLab();resumo();if(typeof ljRender==='function'){ljFiltros();ljRender();sacRender()}
 }
 $('#lang').onclick=()=>{LANG=LANG==='pt'?'en':'pt';aplicaLang()};
 
