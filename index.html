@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#0b0b0d">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Permanent+Marker&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"HUGOR","description":"Customização artesanal de roupas, tênis, carros e objetos com street art.","url":"https://www.hugor.eu","image":"img/choose-happy.jpg","sameAs":["https://www.instagram.com/hugor.1/"],"slogan":"Um pra um, feito à mão, com amor"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"HUGOR","telephone":"+55 11 93731-6969","description":"Customização artesanal de roupas, tênis, carros e objetos com street art.","url":"https://www.hugor.eu","image":"img/choose-happy.jpg","sameAs":["https://www.instagram.com/hugor.1/"],"slogan":"Um pra um, feito à mão, com amor"}</script>
 <style>
 :root{--bg:#0b0b0d;--ink:#f2efe6;--mut:#9a978e;--or:#ff5a1f;--ye:#ffe94a;--li:#b6ff2e;--pk:#ff4fa3;--cy:#3fe0ff;--line:rgba(242,239,230,.14);--hand:'Permanent Marker',cursive;--mono:'JetBrains Mono',monospace;--ui:'Space Grotesk',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -497,7 +497,7 @@ footer{padding:80px 0 110px;border-top:1px solid var(--line);margin-top:40px}
         <div class="passo"><h4><i>05</i> · <span data-pt="TEU NOME" data-en="YOUR NAME">TEU NOME</span></h4><input class="inp n" id="nome" maxlength="40" placeholder="Opcional" aria-label="Seu nome" autocomplete="given-name"></div>
         <div class="resumo" id="resumo"></div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <button class="btn btn-y" id="enviar" data-pt="Copiar briefing e chamar no Insta →" data-en="Copy brief & DM on Instagram →">Copiar briefing e chamar no Insta →</button>
+          <button class="btn btn-y" id="enviar" data-pt="Mandar briefing no WhatsApp →" data-en="Send brief on WhatsApp →">Mandar briefing no WhatsApp →</button>
           <button class="btn btn-o" id="baixar" data-pt="Baixar rascunho" data-en="Download sketch">Baixar rascunho</button>
         </div>
         <div class="ok" id="okMsg"></div>
@@ -576,7 +576,7 @@ footer{padding:80px 0 110px;border-top:1px solid var(--line);margin-top:40px}
     <label for="sacObs" data-pt="Ideia, cores, nome…" data-en="Idea, colors, name…">Ideia, cores, nome…</label>
     <textarea id="sacObs"></textarea>
     <a class="btn btn-y" href="#" id="sacEnv"></a><a class="btn btn-o" href="#" id="sacSinal" target="_blank" rel="noopener" style="display:none"></a>
-    <small style="font:11px var(--mono);color:var(--mut)" data-pt="A mensagem é copiada: é só colar no Direct do @hugor.1." data-en="The message is copied: just paste it in @hugor.1's DMs.">A mensagem é copiada: é só colar no Direct do @hugor.1.</small>
+    <small style="font:11px var(--mono);color:var(--mut)" id="sacDica"></small>
   </div>
 </aside>
 
@@ -601,7 +601,7 @@ footer{padding:80px 0 110px;border-top:1px solid var(--line);margin-top:40px}
         <div class="patchmini">UM PRA UM<br>FEITO À MÃO<br>COM AMOR — <span style="font-size:13px">hugor.</span></div>
       </div>
       <div><h5 data-pt="NAVEGAR" data-en="NAVIGATE">NAVEGAR</h5><a href="#quem" data-pt="Quem é" data-en="About">Quem é</a><a href="#acervo" data-pt="Acervo 3D" data-en="3D archive">Acervo 3D</a><a href="#monte" data-pt="Monte a sua" data-en="Build yours">Monte a sua</a><a href="#selo" data-pt="Selo de autenticidade" data-en="Authenticity seal">Selo de autenticidade</a><a href="#obras" data-pt="Obras disponíveis" data-en="Available works">Obras disponíveis</a></div>
-      <div><h5 data-pt="FALA COMIGO" data-en="TALK TO ME">FALA COMIGO</h5><a href="https://ig.me/m/hugor.1" target="_blank" rel="noopener">Direct · @hugor.1 ↗</a><a href="https://www.instagram.com/hugor.1/" target="_blank" rel="noopener">Instagram ↗</a><a href="#drop" data-pt="Lista de drop" data-en="Drop list">Lista de drop</a></div>
+      <div><h5 data-pt="FALA COMIGO" data-en="TALK TO ME">FALA COMIGO</h5><a href="https://wa.me/5511937316969" target="_blank" rel="noopener">WhatsApp · +55 11 93731-6969 ↗</a><a href="https://ig.me/m/hugor.1" target="_blank" rel="noopener">Direct · @hugor.1 ↗</a><a href="https://www.instagram.com/hugor.1/" target="_blank" rel="noopener">Instagram ↗</a><a href="#drop" data-pt="Lista de drop" data-en="Drop list">Lista de drop</a></div>
     </div>
     <div class="alvo">© 2026 HUGOR · <span data-pt="site-prévia feito pela" data-en="preview site by">site-prévia feito pela</span> Alvo Zero</div>
   </div>
@@ -659,9 +659,11 @@ const PAG={
   mp:{hugs:'',print:'',sinal:''},
   sinalValor:'',          // ex.: 'R$ 100' — sinal para garantir a vaga na fila das encomendas
   exterior:'',
-  whatsapp:'',            // só números com DDI, ex.: '5511999999999'
+  whatsapp:'5511937316969', // só números com DDI
   prontas:[]
 };
+const waLink=m=>'https://wa.me/'+PAG.whatsapp+(m?'?text='+encodeURIComponent(m):'');
+function fala(m){if(PAG.whatsapp){window.open(waLink(m),'_blank','noopener');return 'wa'}window.open('https://ig.me/m/hugor.1','_blank','noopener');copia(m);return 'ig'}
 /* ===== LOJA ===== */
 const LCAT={todos:['Tudo','All'],roupas:['Roupas','Clothing'],tenis:['Tênis','Sneakers'],acessorios:['Acessórios','Accessories'],objetos:['Casa & objetos','Home & objects'],som:['Guitarras & som','Guitars & sound'],arte:['Arte','Art']};
 let ljCat='todos',ljQ='',ljLim=MOB?12:20,ljLista=[],ljAt=0,ljFo=0;
@@ -696,13 +698,13 @@ function sacRender(){$('#sacN').textContent=SAC.length;$('#sacB').classList.togg
   $('#sacL').innerHTML=SAC.length?SAC.map(i=>{const p=LOJA[i];return `<div class="it"><img src="${ljImg(p[4][0],1)}" alt=""><div><b>${p[0]}</b><small>${p[1]}</small></div><button data-i="${i}" aria-label="Tirar">✕</button></div>`}).join(''):`<p class="vz">${T('Sacola vazia. Escolhe uma peça na loja.','Empty bag. Pick something in the shop.')}</p>`;
   $$('#sacL button').forEach(b=>b.onclick=()=>{SAC=SAC.filter(x=>x!==+b.dataset.i);sacSalva()});
   const v=$('#sacBase').value;$('#sacBase').innerHTML=`<option value="m">${T('Mando a minha peça','I send my own item')}</option><option value="h">${T('O HUGOR arranja a peça','HUGOR sources the item')}</option><option value="?">${T('Ainda não sei','Not sure yet')}</option>`;if(v)$('#sacBase').value=v;
-  $('#sacEnv').textContent=T('Pedir orçamento no Direct →','Ask for a quote by DM →')}
+  $('#sacEnv').textContent=PAG.whatsapp?T('Pedir orçamento no WhatsApp →','Ask for a quote on WhatsApp →'):T('Pedir orçamento no Direct →','Ask for a quote by DM →');$('#sacDica').textContent=PAG.whatsapp?T('Abre o WhatsApp do HUGOR com a mensagem pronta.',"Opens HUGOR's WhatsApp with the message ready."):T('A mensagem é copiada: é só colar no Direct do @hugor.1.',"The message is copied: just paste it in @hugor.1's DMs.")}
 function sacAbre(){$('#sac').classList.add('on')}
 $('#sacB').onclick=sacAbre;$('#sacX').onclick=()=>$('#sac').classList.remove('on');
 $('#sacEnv').onclick=async e=>{e.preventDefault();if(!SAC.length){$('#sac').classList.remove('on');location.hash='loja';return}
   const b=$('#sacBase').selectedOptions[0].textContent;
   const msg=T('Oi HUGOR! Vi a loja no teu site e quero encomendar:\n','Hi HUGOR! I saw the shop on your site and I would like to order:\n')+SAC.map(i=>`• ${LOJA[i][0]} (${LOJA[i][1]})`).join('\n')+`\n\n${T('Peça','Item')}: ${b}\n${T('Tamanho','Size')}: ${$('#sacTam').value||'—'}\n${T('Ideia','Idea')}: ${$('#sacObs').value||'—'}\n\n${T('Pode me passar um orçamento?','Could you send me a quote?')}`;
-  await copia(msg);$('#sacEnv').textContent=T('✓ Copiado! Abrindo o Direct…','✓ Copied! Opening DMs…');setTimeout(()=>{window.open('https://ig.me/m/hugor.1','_blank');sacRender()},800)};
+  const via=fala(msg);$('#sacEnv').textContent=via==='wa'?T('✓ Abrindo o WhatsApp…','✓ Opening WhatsApp…'):T('✓ Copiado! Abrindo o Direct…','✓ Copied! Opening DMs…');setTimeout(sacRender,2500)};
 ljFiltros();ljRender();sacRender();
 
 /* ===== PAGAMENTO: liga o que estiver preenchido ===== */
@@ -712,7 +714,7 @@ function pagAplica(){
     box.querySelector('.mpb').textContent=T('Comprar · Pix/cartão','Buy now');a.textContent=T('Dúvida?','Ask')});
   const s=$('#sacSinal');if(PAG.mp.sinal){s.style.display='';s.href=PAG.mp.sinal;s.textContent=T(`Garantir vaga: pagar sinal ${PAG.sinalValor}`.trim(),`Book your slot: pay deposit ${PAG.sinalValor}`.trim())}
   const pr=$('#ljPr');if(PAG.prontas.length){pr.style.display='';pr.innerHTML=PAG.prontas.map(p=>`<div class="lj-c" style="cursor:default"><div class="ph"><img src="${p.f[0]}" alt="${p.n} — HUGOR" loading="lazy"><span class="tg ok">${T('DISPONÍVEL','AVAILABLE')}</span></div><div class="tx"><b>${p.n}</b><small>${p.t||''}</small><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px"><b style="font:18px var(--mono);color:var(--li)">${p.p||T('Consultar','Ask')}</b>${p.mp?`<a class="btn btn-y" style="padding:8px 14px;font-size:13px" href="${p.mp}" target="_blank" rel="noopener">${T('Comprar','Buy')}</a>`:`<a class="btn btn-y quero2" style="padding:8px 14px;font-size:13px" href="#" data-obra="${p.n}">${T('Quero','I want it')}</a>`}</div></div></div>`).join('');
-    $$('.quero2').forEach(q=>q.onclick=async e=>{e.preventDefault();await copia(T(`Oi HUGOR! Tenho interesse na peça ${q.dataset.obra}. Ainda está disponível?`,`Hi HUGOR! I'm interested in ${q.dataset.obra}. Is it still available?`));window.open(PAG.whatsapp?'https://wa.me/'+PAG.whatsapp:'https://ig.me/m/hugor.1','_blank')})}
+    $$('.quero2').forEach(q=>q.onclick=async e=>{e.preventDefault();await fala(T(`Oi HUGOR! Tenho interesse na peça ${q.dataset.obra}. Ainda está disponível?`,`Hi HUGOR! I'm interested in ${q.dataset.obra}. Is it still available?`));void 0})}
   if(PAG.exterior&&!$('#pagExt')){const a=document.createElement('a');a.id='pagExt';a.className='btn btn-o';a.target='_blank';a.rel='noopener';a.href=PAG.exterior;$('.sac .fm').appendChild(a)}
   if($('#pagExt'))$('#pagExt').textContent=T('Pagar de fora do Brasil (cartão internacional)','Pay from abroad (international card)');
 }
@@ -918,9 +920,9 @@ function txtBrief(){const p=PECAS.find(x=>x[0]===L.peca),e=ESTILOS.find(x=>x[0]=
 function resumo(){$('#resumo').textContent=txtBrief()}
 $('#frase').addEventListener('input',()=>{desenhaLab();resumo()});$('#nome').addEventListener('input',resumo);
 async function copia(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}}
-$('#enviar').onclick=async()=>{const ok=await copia(txtBrief());$('#okMsg').textContent=ok?T('✓ Briefing copiado! É só colar na conversa do Direct.','✓ Brief copied! Just paste it in the DM.'):T('Copia o texto acima e cola no Direct.','Copy the text above and paste it in the DM.');window.open('https://ig.me/m/hugor.1','_blank','noopener')};
+$('#enviar').onclick=()=>{const t=txtBrief();const via=fala(t);copia(t);$('#okMsg').textContent=via==='wa'?T('✓ Briefing pronto no WhatsApp do HUGOR: é só tocar em enviar.','✓ Brief ready in HUGOR\'s WhatsApp: just tap send.'):T('✓ Briefing copiado! É só colar na conversa do Direct.','✓ Brief copied! Just paste it in the DM.')};
 $('#baixar').onclick=()=>{const a=document.createElement('a');a.download='rascunho-hugor-'+$('#labId').textContent+'.png';a.href=lab.toDataURL('image/png');a.click()};
-$$('.quero').forEach(q=>q.onclick=async e=>{e.preventDefault();await copia(T(`Oi HUGOR! Tenho interesse na obra ${q.dataset.obra}. Ainda está disponível?`,`Hi HUGOR! I'm interested in ${q.dataset.obra}. Is it still available?`));window.open('https://ig.me/m/hugor.1','_blank','noopener');q.textContent=T('✓ Copiado','✓ Copied')});
+$$('.quero').forEach(q=>q.onclick=async e=>{e.preventDefault();await fala(T(`Oi HUGOR! Tenho interesse na obra ${q.dataset.obra}. Ainda está disponível?`,`Hi HUGOR! I'm interested in ${q.dataset.obra}. Is it still available?`))});
 
 /* ===== SELO ===== */
 const card=$('#card3');card.onclick=()=>card.classList.toggle('vira');card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click()}};
