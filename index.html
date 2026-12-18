@@ -939,7 +939,7 @@ $('#codigo').addEventListener('keydown',e=>{if(e.key==='Enter')$('#verificar').c
 $$('.obra').forEach(o=>{o.addEventListener('pointermove',e=>{const r=o.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;o.style.transform=`perspective(800px) rotateY(${(x-.5)*10}deg) rotateX(${(.5-y)*10}deg)`;o.style.setProperty('--mx',x*100+'%');o.style.setProperty('--my',y*100+'%')});o.addEventListener('pointerleave',()=>o.style.transform='')});
 
 /* ===== DROP ===== */
-$('#dropF').onsubmit=e=>{e.preventDefault();$('#dropMsg').textContent=T('✓ Tá na lista! (prévia: o envio de e-mail é ligado quando o site for ao ar)','✓ You\'re on the list! (preview: email sending goes live at launch)');$('#dropE').value=''};
+$('#dropF').onsubmit=e=>{e.preventDefault();const em=$('#dropE').value.trim();fala(T(`Oi HUGOR! Quero entrar na lista de drops e saber primeiro dos lançamentos. Meu e-mail: ${em}`,`Hi HUGOR! I want to join the drop list and hear about releases first. My email: ${em}`));$('#dropMsg').textContent=PAG.whatsapp?T('✓ Abrindo o WhatsApp: toca em enviar e tu tá na lista.','✓ Opening WhatsApp: tap send and you\'re on the list.'):T('✓ Copiado! Cola no Direct e tu tá na lista.','✓ Copied! Paste it in the DM and you\'re on the list.');$('#dropE').value=''};
 
 /* init */
 chipsLab();montaFiltros();montaCorredor();
